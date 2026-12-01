@@ -1,3 +1,46 @@
 from django.db import models
 
-# Create your models here.
+class Category(models.Mode):
+    name = models.CharField(max_length=100)
+    slug = models.SlugField(unique=True)
+    description = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Category'
+        verbose_name_plural = 'Categories'
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+    
+
+class Artwork(models.Model):
+    
+    class Status(models.TextChoices):
+        AVAILABLE = 'available', 'Available'
+        SOLD = 'sold', 'Sold'
+        UNAVAILABLE = 'unavailable', 'Unavailable'
+    
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.PROTECT,
+        related_name='artworks'
+    )
+
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(unique=True)
+    description = models.TextField()
+
+    price = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.AVAILABLE
+    )
+
