@@ -56,4 +56,28 @@ class Artwork(models.Model):
     def __str__(self):
         return self.title
     
+class ArtworkImage(models.Model):
+
+    artwork = models.ForeignKey(
+        Artwork,
+        on_delete=models.CASCADE,
+        related_name='images'
+    )
+    image = models.ImageField(
+        upload_to='artworks/%Y/%m/'
+    )
+
+    alt_txt = models.CharField(
+        max_length=200,
+        null=True
+        )
     
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        verbose_name = 'Artwork Image'
+        verbose_name_plural = 'Artwork Images'
+        ordering = ['order']
+
+    def __str__(self):
+        return f'{self.artwork.title} - image'
