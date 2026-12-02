@@ -16,6 +16,8 @@ class CommissionRequest(models.Model):
 
     email = models.EmailField(blank=True)
 
+    address = models.TextField(blank=True)
+
     description = models.TextField()
 
     reference_image = models.ImageField(
