@@ -1,0 +1,38 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Pipenv
+# Pipfile و Pipfile.lock باید در Git باقی بمانند
+
+# Static and Media files
+/staticfiles/
+/media/
+
+# IDEs and Editors
+.vscode/
+.idea/
+
+# Operating System
+.DS_Store
+Thumbs.db
+Desktop.ini
