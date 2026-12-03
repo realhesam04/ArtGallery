@@ -1,22 +1,60 @@
-{% extends 'base.html' %}
+{% extends '_base.html' %}
+{% load static %}
 
-{% block title %}
-گالری هنر | طراحی هایپررئال
-{% endblock %}
+{% block title %}گالری هنر | طراحی هایپررئال{% endblock %}
 
 {% block content %}
 
 <section class="hero">
-    <div class="container">
-        <h1>هنر، فراتر از آنچه چشم می‌بیند.</h1>
-        <p>
-            تلفیقی از ظرافت، سایه و واقعیت
-            در دنیای طراحی هایپررئال.
-        </p>
+    <div class="hero-background">
+        <img
+            src="{% static 'images/hero-art.jpg' %}"
+            alt="پرتره هنری سیاه قلم"
+        >
+    </div>
 
-        <a href="{% url 'artwork_list' %}">
-            مشاهده آثار
-        </a>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-container">
+        <div class="hero-content">
+
+            <span class="hero-label">
+                THE ART OF HYPERREALISM
+            </span>
+
+            <h1>
+                مرز میان
+                <span>هنر</span>
+                و واقعیت را محو کنید.
+            </h1>
+
+            <p>
+                هر خط، هر سایه و هر جزئیات، روایتی از نگاه یک هنرمند است.
+                دنیای طراحی سیاه‌قلم هایپررئال را تجربه کنید.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'artwork_list' %}" class="btn-primary">
+                    مشاهده گالری آثار
+                    <span>←</span>
+                </a>
+
+                <a href="{% url 'about' %}" class="btn-secondary">
+                    آشنایی با هنرمند
+                </a>
+            </div>
+
+            <div class="hero-footer">
+                <span>GRAPHITE & CHARCOAL ART</span>
+                <span>01 — 03</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="hero-bottom-label">
+        <span>THE BEAUTY OF DETAILS</span>
+        <span>ARTISTRY — 2026</span>
     </div>
 </section>
 
