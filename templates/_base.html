@@ -1,0 +1,78 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="{% block meta_description %}گالری تخصصی طراحی سیاه قلم و هایپررئال{% endblock %}">
+
+    <title>{% block title %}گالری هنر | طراحی هایپررئال{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="{% url 'home' %}" class="brand">
+                <span class="brand-name">ARTISTRY</span>
+                <span class="brand-subtitle">THE ART OF REALISM</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="{% url 'home' %}">خانه</a>
+                <a href="{% url 'artwork_list' %}">گالری آثار</a>
+                <a href="{% url 'about' %}">درباره هنرمند</a>
+                <a href="{% url 'contact' %}">تماس با ما</a>
+            </nav>
+
+            <a href="{% url 'commission_create' %}" class="header-cta">
+                سفارش طراحی
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+                <span class="brand-name">ARTISTRY.</span>
+                <p>هنر، جایی میان خیال و واقعیت.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="{% url 'home' %}">خانه</a>
+                <a href="{% url 'artwork_list' %}">گالری</a>
+                <a href="{% url 'about' %}">درباره ما</a>
+                <a href="{% url 'contact' %}">ارتباط</a>
+            </div>
+
+            <div class="footer-copy">
+                <p>© {% now "Y" %} ARTISTRY. All rights reserved.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
