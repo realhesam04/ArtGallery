@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}
+گالری هنر | طراحی هایپررئال
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container">
+        <h1>هنر، فراتر از آنچه چشم می‌بیند.</h1>
+        <p>
+            تلفیقی از ظرافت، سایه و واقعیت
+            در دنیای طراحی هایپررئال.
+        </p>
+
+        <a href="{% url 'artwork_list' %}">
+            مشاهده آثار
+        </a>
+    </div>
+</section>
+
+{% endblock %}
