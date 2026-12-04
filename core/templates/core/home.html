@@ -58,4 +58,102 @@
     </div>
 </section>
 
+
+<!-- SELECTED ARTWORKS -->
+<section class="selected-works">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-eyebrow">SELECTED WORKS</span>
+            <h2>آثار <span>منتخب</span></h2>
+            <p>
+                نگاهی به دنیای جزئیات؛ جایی که هر خط، بخشی از یک داستان است.
+            </p>
+        </div>
+
+        <div class="artworks-grid">
+
+            <!-- Artwork 1 -->
+            <article class="artwork-card">
+                <a href="{% url 'artwork_list' %}" class="artwork-image">
+                    <img src="{% static 'images/artwork-01.jpg' %}"
+                         alt="نمونه طراحی سیاه قلم پرتره">
+
+                    <span class="artwork-number">01</span>
+
+                    <span class="artwork-overlay">
+                        مشاهده اثر
+                        <span>←</span>
+                    </span>
+                </a>
+
+                <div class="artwork-info">
+                    <div>
+                        <span class="artwork-category">HYPERREALISTIC PORTRAIT</span>
+                        <h3>چهره‌ای به عمق تجربه</h3>
+                    </div>
+                    <span class="artwork-arrow">↗</span>
+                </div>
+            </article>
+
+            <!-- Artwork 2 -->
+            <article class="artwork-card">
+                <a href="{% url 'artwork_list' %}" class="artwork-image">
+                    <img src="{% static 'images/artwork-02.jpg' %}"
+                         alt="نمونه طراحی سردیس کلاسیک">
+
+                    <span class="artwork-number">02</span>
+
+                    <span class="artwork-overlay">
+                        مشاهده اثر
+                        <span>←</span>
+                    </span>
+                </a>
+
+                <div class="artwork-info">
+                    <div>
+                        <span class="artwork-category">CLASSICAL ART</span>
+                        <h3>زیبایی در جزئیات</h3>
+                    </div>
+                    <span class="artwork-arrow">↗</span>
+                </div>
+            </article>
+
+            <!-- Artwork 3 -->
+            <article class="artwork-card">
+                <a href="{% url 'artwork_list' %}" class="artwork-image">
+                    <img src="{% static 'images/artwork-03.jpg' %}"
+                         alt="نمونه طراحی هایپررئال اسب">
+
+                    <span class="artwork-number">03</span>
+
+                    <span class="artwork-overlay">
+                        مشاهده اثر
+                        <span>←</span>
+                    </span>
+                </a>
+
+                <div class="artwork-info">
+                    <div>
+                        <span class="artwork-category">ANIMAL REALISM</span>
+                        <h3>قدرت در سکوت</h3>
+                    </div>
+                    <span class="artwork-arrow">↗</span>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="gallery-link">
+            <span>THE ART OF DETAILS</span>
+            <a href="{% url 'artwork_list' %}">
+                مشاهده تمام آثار
+                <span>←</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
 {% endblock %}
