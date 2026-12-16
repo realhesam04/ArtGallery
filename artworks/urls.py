@@ -1,12 +1,10 @@
-
 from django.urls import path
-from django.http import HttpResponse
 from . import views
 
 urlpatterns = [
     path(
         '',
-        lambda request: HttpResponse('Artwork Gallery'),
+        views.artwork_list,
         name='artwork_list'
     ),
 

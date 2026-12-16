@@ -18,35 +18,46 @@
 
         <div class="detail-layout">
 
+            
             <div class="detail-gallery">
 
-                {% with cover_image=artwork.images.all|first %}
+                {% with images=artwork.images.all %}
 
-                    {% if cover_image %}
+                    {% if images %}
                         <div class="detail-main-image">
                             <img
-                                src="{{ cover_image.image.url }}"
-                                alt="{{ cover_image.alt_txt|default:artwork.title }}"
+                                id="mainArtworkImage"
+                                src="{{ images.0.image.url }}"
+                                alt="{{ images.0.alt_txt|default:artwork.title }}"
                             >
                         </div>
+
+                        {% if images|length > 1 %}
+                            <div class="detail-extra-images">
+
+                                {% for image in images %}
+                                    <button
+                                        type="button"
+                                        class="detail-thumbnail {% if forloop.first %}active{% endif %}"
+                                        onclick="changeArtworkImage(this)"
+                                        data-image="{{ image.image.url }}"
+                                        data-alt="{{ image.alt_txt|default:artwork.title }}"
+                                    >
+                                        <img
+                                            src="{{ image.image.url }}"
+                                            alt="{{ image.alt_txt|default:artwork.title }}"
+                                        >
+                                    </button>
+                                {% endfor %}
+
+                            </div>
+                        {% endif %}
                     {% endif %}
 
                 {% endwith %}
 
-                {% if artwork.images.all|length > 1 %}
-                    <div class="detail-extra-images">
-                        {% for image in artwork.images.all %}
-                            <div class="detail-thumbnail">
-                                <img
-                                    src="{{ image.image.url }}"
-                                    alt="{{ image.alt_txt|default:artwork.title }}"
-                                >
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-
             </div>
+
 
             <div class="detail-information">
 

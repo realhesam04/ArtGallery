@@ -1,0 +1,99 @@
+
+{% extends '_base.html' %}
+{% load static %}
+
+{% block title %}گالری آثار | ARTISTRY{% endblock %}
+
+{% block content %}
+
+<section class="gallery-page">
+
+    <div class="container">
+
+        <div class="gallery-header">
+            <span class="section-eyebrow">THE ART COLLECTION</span>
+            <h1>گالری <span>آثار</span></h1>
+            <p>
+                مجموعه‌ای از طراحی‌های سیاه‌قلم و هایپررئال؛
+                روایت جزئیات از نگاه هنرمند.
+            </p>
+        </div>
+
+        <div class="gallery-filters">
+
+            <a href="{% url 'artwork_list' %}"
+               class="gallery-filter {% if not selected_category %}active{% endif %}">
+                همه آثار
+            </a>
+
+            {% for category in categories %}
+                <a href="?category={{ category.slug }}"
+                   class="gallery-filter {% if selected_category == category %}active{% endif %}">
+                    {{ category.name }}
+                </a>
+            {% endfor %}
+
+        </div>
+
+        <div class="gallery-grid">
+
+            {% for artwork in artworks %}
+
+                {% with cover_image=artwork.images.all|first %}
+
+                    <article class="gallery-card">
+
+                        <a href="{% url 'artwork_detail' artwork.slug %}"
+                           class="gallery-card-image">
+
+                            {% if cover_image %}
+                                <img src="{{ cover_image.image.url }}"
+                                     alt="{{ cover_image.alt_txt|default:artwork.title }}">
+                            {% else %}
+                                <div class="gallery-no-image">
+                                    تصویر موجود نیست
+                                </div>
+                            {% endif %}
+
+                            <span class="gallery-card-overlay">
+                                مشاهده اثر <span>←</span>
+                            </span>
+
+                        </a>
+
+                        <div class="gallery-card-info">
+
+                            <div>
+                                <span class="gallery-card-category">
+                                    {{ artwork.category.name }}
+                                </span>
+
+                                <h2>{{ artwork.title }}</h2>
+                            </div>
+
+                            <span class="gallery-card-status">
+                                {{ artwork.get_status_display }}
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                {% endwith %}
+
+            {% empty %}
+
+                <div class="gallery-empty">
+                    <h2>هنوز اثری در این بخش وجود ندارد.</h2>
+                    <p>به‌زودی آثار جدیدی به گالری اضافه خواهند شد.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
