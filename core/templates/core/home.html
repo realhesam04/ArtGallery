@@ -71,76 +71,62 @@
             </p>
         </div>
 
-        <div class="artworks-grid">
 
-            <!-- Artwork 1 -->
-            <article class="artwork-card">
-                <a href="{% url 'artwork_list' %}" class="artwork-image">
-                    <img src="{% static 'images/artwork-01.jpg' %}"
-                         alt="نمونه طراحی سیاه قلم پرتره">
+<div class="artworks-grid">
 
-                    <span class="artwork-number">01</span>
+    {% for artwork in featured_artworks %}
 
-                    <span class="artwork-overlay">
-                        مشاهده اثر
-                        <span>←</span>
+        {% with cover_image=artwork.images.all|first %}
+
+        <article class="artwork-card">
+
+            <a href="{% url 'artwork_detail' artwork.slug %}" class="artwork-image">
+
+                {% if cover_image %}
+                    <img
+                        src="{{ cover_image.image.url }}"
+                        alt="{{ cover_image.alt_txt|default:artwork.title }}"
+                    >
+                {% endif %}
+
+                <span class="artwork-number">
+                    {{ forloop.counter|stringformat:"02d" }}
+                </span>
+
+                <span class="artwork-overlay">
+                    مشاهده اثر
+                    <span>←</span>
+                </span>
+
+            </a>
+
+            <div class="artwork-info">
+
+                <div>
+                    <span class="artwork-category">
+                        {{ artwork.category.name }}
                     </span>
-                </a>
 
-                <div class="artwork-info">
-                    <div>
-                        <span class="artwork-category">HYPERREALISTIC PORTRAIT</span>
-                        <h3>چهره‌ای به عمق تجربه</h3>
-                    </div>
-                    <span class="artwork-arrow">↗</span>
+                    <h3>{{ artwork.title }}</h3>
                 </div>
-            </article>
 
-            <!-- Artwork 2 -->
-            <article class="artwork-card">
-                <a href="{% url 'artwork_list' %}" class="artwork-image">
-                    <img src="{% static 'images/artwork-02.jpg' %}"
-                         alt="نمونه طراحی سردیس کلاسیک">
+                <span class="artwork-arrow">↗</span>
 
-                    <span class="artwork-number">02</span>
+            </div>
 
-                    <span class="artwork-overlay">
-                        مشاهده اثر
-                        <span>←</span>
-                    </span>
-                </a>
+        </article>
 
-                <div class="artwork-info">
-                    <div>
-                        <span class="artwork-category">CLASSICAL ART</span>
-                        <h3>زیبایی در جزئیات</h3>
-                    </div>
-                    <span class="artwork-arrow">↗</span>
-                </div>
-            </article>
+        {% endwith %}
 
-            <!-- Artwork 3 -->
-            <article class="artwork-card">
-                <a href="{% url 'artwork_list' %}" class="artwork-image">
-                    <img src="{% static 'images/artwork-03.jpg' %}"
-                         alt="نمونه طراحی هایپررئال اسب">
+    {% empty %}
 
-                    <span class="artwork-number">03</span>
+        <div class="no-artworks">
+            <p>هنوز اثری برای نمایش انتخاب نشده است.</p>
+        </div>
 
-                    <span class="artwork-overlay">
-                        مشاهده اثر
-                        <span>←</span>
-                    </span>
-                </a>
+    {% endfor %}
 
-                <div class="artwork-info">
-                    <div>
-                        <span class="artwork-category">ANIMAL REALISM</span>
-                        <h3>قدرت در سکوت</h3>
-                    </div>
-                    <span class="artwork-arrow">↗</span>
-                </div>
-            </article>
+</div>
 
         </div>
 

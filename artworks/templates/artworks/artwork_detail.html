@@ -1,0 +1,90 @@
+
+{% extends '_base.html' %}
+
+{% block title %}{{ artwork.title }} | ARTISTRY{% endblock %}
+
+{% block content %}
+
+<section class="artwork-detail">
+    <div class="container">
+
+        <div class="detail-breadcrumb">
+            <a href="{% url 'home' %}">خانه</a>
+            <span>/</span>
+            <a href="{% url 'artwork_list' %}">گالری آثار</a>
+            <span>/</span>
+            <span>{{ artwork.title }}</span>
+        </div>
+
+        <div class="detail-layout">
+
+            <div class="detail-gallery">
+
+                {% with cover_image=artwork.images.all|first %}
+
+                    {% if cover_image %}
+                        <div class="detail-main-image">
+                            <img
+                                src="{{ cover_image.image.url }}"
+                                alt="{{ cover_image.alt_txt|default:artwork.title }}"
+                            >
+                        </div>
+                    {% endif %}
+
+                {% endwith %}
+
+                {% if artwork.images.all|length > 1 %}
+                    <div class="detail-extra-images">
+                        {% for image in artwork.images.all %}
+                            <div class="detail-thumbnail">
+                                <img
+                                    src="{{ image.image.url }}"
+                                    alt="{{ image.alt_txt|default:artwork.title }}"
+                                >
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="detail-information">
+
+                <span class="detail-category">
+                    {{ artwork.category.name }}
+                </span>
+
+                <h1>{{ artwork.title }}</h1>
+
+                <div class="detail-divider"></div>
+
+                <div class="detail-description">
+                    {{ artwork.description|linebreaks }}
+                </div>
+
+                <div class="detail-status">
+                    <span>وضعیت اثر:</span>
+                    <strong>{{ artwork.get_status_display }}</strong>
+                </div>
+
+                {% if artwork.price %}
+                    <div class="detail-price">
+                        <span>قیمت اثر</span>
+                        <strong>{{ artwork.price }} تومان</strong>
+                    </div>
+                {% endif %}
+
+                <a href="{% url 'commission_create' %}"
+                   class="detail-order-button">
+                    درخواست سفارش طراحی
+                    <span>←</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

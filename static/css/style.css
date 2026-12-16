@@ -842,3 +842,245 @@ textarea {
     }
 }
 
+
+/* =========================
+   ARTWORK IMAGES - FULL VIEW
+========================= */
+
+.artwork-image {
+    height: auto !important;
+    aspect-ratio: 3 / 4;
+    background: #202020;
+    overflow: hidden;
+}
+
+.artwork-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .artwork-image {
+        height: auto !important;
+        aspect-ratio: 3 / 4;
+    }
+}
+
+
+/* ==============================
+   ARTWORK DETAIL PAGE
+============================== */
+
+.artwork-detail {
+    padding: 65px 0 100px;
+    min-height: 80vh;
+}
+
+.detail-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+    color: var(--color-muted, #a7a29a);
+    font-size: 13px;
+}
+
+.detail-breadcrumb a {
+    color: var(--color-muted, #a7a29a);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.detail-breadcrumb a:hover {
+    color: var(--color-accent, #b49a73);
+}
+
+.detail-breadcrumb span:last-child {
+    color: var(--color-text, #f0ede7);
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 75px;
+    align-items: start;
+}
+
+.detail-gallery {
+    width: 100%;
+}
+
+.detail-main-image {
+    width: 100%;
+    background: #202020;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detail-main-image img {
+    display: block;
+    width: 100%;
+    max-height: 750px;
+    object-fit: contain;
+}
+
+.detail-extra-images {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.detail-thumbnail {
+    width: 85px;
+    height: 105px;
+    background: #222;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 5px;
+}
+
+.detail-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.detail-information {
+    padding-top: 25px;
+}
+
+.detail-category {
+    color: var(--color-accent, #b49a73);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.detail-information h1 {
+    color: var(--color-text, #f0ede7);
+    font-family: 'Estedad', sans-serif;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.8;
+    margin: 15px 0 25px;
+}
+
+.detail-divider {
+    width: 65px;
+    height: 2px;
+    background: var(--color-accent, #b49a73);
+    margin-bottom: 30px;
+}
+
+.detail-description {
+    color: var(--color-muted, #a7a29a);
+    font-size: 15px;
+    line-height: 2.5;
+    margin-bottom: 35px;
+}
+
+.detail-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: var(--color-muted, #a7a29a);
+    font-size: 14px;
+}
+
+.detail-status strong {
+    color: var(--color-accent, #b49a73);
+    font-weight: 500;
+}
+
+.detail-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    color: var(--color-muted, #a7a29a);
+    font-size: 14px;
+}
+
+.detail-price strong {
+    color: var(--color-text, #f0ede7);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.detail-order-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 40px;
+    padding: 18px 25px;
+    background: var(--color-accent, #b49a73);
+    color: #171717;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.detail-order-button:hover {
+    background: #d0b58c;
+    transform: translateY(-3px);
+}
+
+.detail-order-button span {
+    font-size: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .detail-information {
+        padding-top: 0;
+    }
+
+    .detail-information h1 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 600px) {
+    .artwork-detail {
+        padding: 35px 0 65px;
+    }
+
+    .detail-breadcrumb {
+        margin-bottom: 25px;
+        font-size: 11px;
+        flex-wrap: wrap;
+    }
+
+    .detail-main-image {
+        padding: 8px;
+    }
+
+    .detail-main-image img {
+        max-height: 500px;
+    }
+
+    .detail-information h1 {
+        font-size: 25px;
+    }
+
+    .detail-thumbnail {
+        width: 70px;
+        height: 85px;
+    }
+}
