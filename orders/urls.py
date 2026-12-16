@@ -1,10 +1,17 @@
+
 from django.urls import path
-from django.http import HttpResponse
+from . import views
 
 urlpatterns = [
     path(
         '',
-        lambda request: HttpResponse('Commission Request'),
+        views.commission_create,
         name='commission_create'
+    ),
+
+    path(
+        'success/',
+        views.commission_success,
+        name='commission_success'
     ),
 ]
