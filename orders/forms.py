@@ -64,18 +64,27 @@ class CommissionRequestForm(forms.ModelForm):
             })
 
 
+    
     def clean_reference_image(self):
         image = self.cleaned_data.get('reference_image')
 
         if image:
-            max_size = 5 * 1024 * 1024  # 5 MB
+            max_size = 5 * 1024 * 1024
 
             if image.size > max_size:
                 raise forms.ValidationError(
                     'حجم تصویر نباید بیشتر از 5 مگابایت باشد.'
                 )
 
+            allowed_formats = ['JPEG', 'PNG', 'WEBP']
+
+            if image.image.format not in allowed_formats:
+                raise forms.ValidationError(
+                    'فرمت تصویر باید JPG، PNG یا WEBP باشد.'
+                )
+
         return image
+
 
 
     def clean_phone(self):
