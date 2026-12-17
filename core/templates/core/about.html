@@ -1,0 +1,129 @@
+
+{% extends '_base.html' %}
+{% load static %}
+
+{% block title %}درباره هنرمند | ARTISTRY{% endblock %}
+
+{% block content %}
+
+<section class="about-page">
+
+    <!-- Hero -->
+    <div class="about-hero">
+        <div class="container">
+            <span class="section-eyebrow">THE ARTIST BEHIND THE ART</span>
+            <h1>هنر، روایتگر <span>جزئیات</span> است.</h1>
+            <p>
+                نگاهی به دنیای طراحی سیاه‌قلم و هنر هایپررئال؛
+                جایی که ظرافت، صبر و خلاقیت به تصویر تبدیل می‌شوند.
+            </p>
+        </div>
+    </div>
+
+    <!-- Artist Introduction -->
+    <div class="container">
+
+        <div class="about-introduction">
+
+            <div class="about-image">
+                <img
+                    src="{% static 'images/artist.jpg' %}"
+                    alt="تصویر هنرمند"
+                >
+            </div>
+
+            <div class="about-content">
+
+                <span class="about-label">ABOUT THE ARTIST</span>
+
+                <h2>هنر در <span>نگاه</span> من</h2>
+
+                <p>
+                    طراحی برای من تنها بازآفرینی یک تصویر نیست؛
+                    بلکه تلاشی برای کشف زیبایی در کوچک‌ترین جزئیات است.
+                    هر خط و سایه، بخشی از احساسی است که قرار است
+                    روی کاغذ جان بگیرد.
+                </p>
+
+                <p>
+                    تمرکز اصلی من بر طراحی سیاه‌قلم و سبک هایپررئال است؛
+                    سبکی که در آن دقت، ظرافت و شناخت نور و سایه
+                    نقش اساسی دارند.
+                </p>
+
+                <a href="{% url 'artwork_list' %}" class="about-button">
+                    مشاهده آثار هنری
+                    <span>←</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Philosophy -->
+    <div class="about-philosophy">
+        <div class="container">
+
+            <span class="section-eyebrow">ART & PHILOSOPHY</span>
+
+            <h2>
+                زیبایی در جزئیاتی پنهان است
+                که شاید در نگاه اول دیده نشوند.
+            </h2>
+
+            <div class="philosophy-line"></div>
+
+            <p>
+                باور دارم هر اثر هنری باید فراتر از یک تصویر باشد؛
+                باید احساس، شخصیت و داستانی منحصربه‌فرد را منتقل کند.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Teaching -->
+    <div class="container">
+
+        <div class="about-teaching">
+
+            <div class="teaching-content">
+                <span class="about-label">TEACHING & EXPERIENCE</span>
+
+                <h2>انتقال هنر، <span>خلق آینده</span></h2>
+
+                <p>
+                    در کنار خلق آثار هنری، آموزش طراحی سیاه‌قلم نیز
+                    بخشی از فعالیت من است. هدف از آموزش، کمک به هنرجویان
+                    برای شناخت اصول طراحی، تقویت مهارت مشاهده و رسیدن
+                    به بیان هنری شخصی است.
+                </p>
+            </div>
+
+            <div class="teaching-decoration">
+                <span>ARTISTRY</span>
+                <span>GRAPHITE & CHARCOAL</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="about-cta">
+        <div class="container">
+            <span class="section-eyebrow">LET'S CREATE SOMETHING UNIQUE</span>
+
+            <h2>داستان بعدی، شاید از یک سفارش شما آغاز شود.</h2>
+
+            <a href="{% url 'commission_create' %}" class="about-button">
+                ثبت سفارش طراحی
+                <span>←</span>
+            </a>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

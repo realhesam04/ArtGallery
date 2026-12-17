@@ -1,0 +1,36 @@
+
+{% extends '_base.html' %}
+
+{% block title %}ثبت موفق سفارش | ARTISTRY{% endblock %}
+
+{% block content %}
+
+<section class="commission-success-page">
+
+    <div class="container">
+
+        <div class="success-content">
+
+            <div class="success-icon">✓</div>
+
+            <span class="section-eyebrow">REQUEST RECEIVED</span>
+
+            <h1>درخواست شما با <span>موفقیت</span> ثبت شد.</h1>
+
+            <p>
+                از اعتماد شما سپاسگزاریم.
+                درخواست شما دریافت شد و پس از بررسی،
+                برای هماهنگی با شما تماس خواهیم گرفت.
+            </p>
+
+            <a href="{% url 'home' %}" class="success-home-button">
+                بازگشت به صفحه اصلی
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

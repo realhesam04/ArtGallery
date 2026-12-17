@@ -1,0 +1,107 @@
+
+{% extends '_base.html' %}
+
+{% block title %}تماس با ما | ARTISTRY{% endblock %}
+
+{% block meta_description %}
+راه‌های ارتباط با هنرمند برای ثبت سفارش طراحی سیاه‌قلم، دریافت اطلاعات کلاس‌ها و مشاوره.
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-page">
+
+    <div class="contact-hero">
+        <div class="container">
+            <span class="section-eyebrow">GET IN TOUCH</span>
+            <h1>بیایید درباره <span>هنر</span> صحبت کنیم.</h1>
+            <p>
+                برای ثبت سفارش طراحی اختصاصی، اطلاع از کلاس‌های آموزشی
+                یا دریافت راهنمایی، از راه‌های ارتباطی زیر استفاده کنید.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="contact-layout">
+
+            <div class="contact-information">
+
+                <span class="about-label">CONTACT INFORMATION</span>
+
+                <h2>راه‌های ارتباطی</h2>
+
+                <p class="contact-description">
+                    برای دریافت اطلاعات بیشتر درباره آثار، سفارش طراحی
+                    و کلاس‌های حضوری می‌توانید با ما در ارتباط باشید.
+                </p>
+
+                <div class="contact-methods">
+
+                    <div class="contact-method">
+                        <span class="contact-icon">01</span>
+                        <div>
+                            <h3>شماره تماس</h3>
+                            <p>اطلاعات تماس به‌زودی اضافه می‌شود.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <span class="contact-icon">02</span>
+                        <div>
+                            <h3>اینستاگرام</h3>
+                            <p>صفحه رسمی هنرمند به‌زودی معرفی می‌شود.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <span class="contact-icon">03</span>
+                        <div>
+                            <h3>کلاس‌های آموزشی</h3>
+                            <p>برای اطلاع از شرایط کلاس‌های حضوری با ما در ارتباط باشید.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="contact-note">
+                    <span>ARTISTRY</span>
+                    <p>هنر، جایی میان خیال و واقعیت.</p>
+                </div>
+
+            </div>
+
+            <div class="contact-form-wrapper">
+
+                <span class="about-label">LET'S TALK</span>
+
+                <h2>چطور می‌توانیم کمکتان کنیم؟</h2>
+
+                <p>
+                    برای ثبت سفارش طراحی اختصاصی، از فرم سفارش استفاده کنید.
+                    درخواست شما مستقیماً در سیستم ثبت خواهد شد.
+                </p>
+
+                <a href="{% url 'commission_create' %}" class="contact-action">
+                    ثبت درخواست سفارش
+                    <span>←</span>
+                </a>
+
+                <div class="contact-secondary">
+                    <p>برای مشاهده نمونه آثار هنری:</p>
+                    <a href="{% url 'artwork_list' %}">
+                        ورود به گالری آثار
+                        <span>↗</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
