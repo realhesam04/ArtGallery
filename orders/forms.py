@@ -1,4 +1,6 @@
 
+import re
+
 from django import forms
 from .models import CommissionRequest
 
@@ -24,7 +26,9 @@ class CommissionRequestForm(forms.ModelForm):
             }),
 
             'phone': forms.TextInput(attrs={
-                'placeholder': 'شماره تماس'
+                'placeholder': 'شماره تماس',
+                'inputmode': 'numeric',
+                'maxlength': '11',
             }),
 
             'email': forms.EmailInput(attrs={
@@ -58,3 +62,20 @@ class CommissionRequestForm(forms.ModelForm):
             field.widget.attrs.update({
                 'class': 'form-control'
             })
+
+    def clean_phone(self):
+        phone = self.cleaned_data['phone'].strip()
+
+        translation = str.maketrans(
+            '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩',
+            '01234567890123456789'
+        )
+
+        phone = phone.translate(translation)
+
+        if not re.fullmatch(r'09\d{9}', phone):
+            raise forms.ValidationError(
+                'شماره موبایل باید با 09 شروع شود و دقیقاً 11 رقم باشد.'
+            )
+
+        return phone
