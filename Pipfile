@@ -7,6 +7,8 @@ name = "pypi"
 django = "<5.3,>=5.2"
 pillow = "*"
 python-decouple = "*"
+dj-database-url = "*"
+psycopg = {extras = ["binary"], version = "*"}
 
 [dev-packages]
 
