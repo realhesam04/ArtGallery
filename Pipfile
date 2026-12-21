@@ -9,6 +9,7 @@ pillow = "*"
 python-decouple = "*"
 dj-database-url = "*"
 psycopg = {extras = ["binary"], version = "*"}
+django-cloudinary-storage = "*"
 
 [dev-packages]
 

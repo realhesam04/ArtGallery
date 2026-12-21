@@ -48,6 +48,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # Cloudinary
+    'cloudinary_storage',
+    'cloudinary',
+
     # local apps
     'core',
     'artworks',
@@ -95,6 +99,7 @@ DATABASES = {
         ssl_require=True,
     )
 }
+
 
 
 # Password validation
