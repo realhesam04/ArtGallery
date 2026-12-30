@@ -259,7 +259,7 @@ Key design elements include:
 
 ## Project Status
 
-<mark>Development / Portfolio Demo</mark>
+[<mark>Development / Portfolio Demo</mark>](https://artgallery-beeu.onrender.com/)
 
 The project is currently developed as a portfolio demonstration and can be extended based on the artist's requirements.
 
